@@ -8,11 +8,46 @@
 import SwiftUI
 
 struct ControlPanel: View {
-    var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
-    }
-}
+    @ObservedObject var viewModel: CardGameViewModel
 
-#Preview {
-    ControlPanel()
+    var body: some View {
+        VStack(spacing: 10) {
+            HStack {
+                Text("Score: \(viewModel.score)")
+                    .font(.headline)
+
+                Spacer()
+
+                Text("Moves: \(viewModel.moves)")
+                    .font(.headline)
+            }
+
+            HStack {
+                Button("New Game") {
+                    withAnimation(.spring()) {
+                        viewModel.startNewGame()
+                    }
+                }
+                .buttonStyle(.borderedProminent)
+
+                Button("Shuffle") {
+                    withAnimation(.spring()) {
+                        viewModel.shuffleCards()
+                    }
+                }
+                .buttonStyle(.bordered)
+            }
+
+            if viewModel.gameOver {
+                Text("Game Over!")
+                    .font(.title)
+                    .foregroundColor(.green)
+                    .fontWeight(.bold)
+            }
+        }
+        .padding()
+        .background(Color.white)
+        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .shadow(radius: 5)
+    }
 }
